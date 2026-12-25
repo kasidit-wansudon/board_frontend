@@ -46,7 +46,7 @@ export default function CategoryDropdown({
           setOpen(!open);
         }}
         onKeyDown={handleKeyDown}
-        className="border border-gray-300 rounded px-4 py-2 w-full text-left bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
+        className="border border-gray-300 rounded px-4 py-2 w-full text-left whitespace-nowrap bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
         aria-haspopup="listbox"
         aria-expanded={open}
       >

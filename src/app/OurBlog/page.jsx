@@ -116,7 +116,7 @@ export default function OurBlogPage() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsFocused(true)}
                 onBlur={() => setIsFocused(false)}
-                className="border border-gray-300 rounded px-4 py-2 md:w-64"
+                className="min-w-0 border border-gray-300 rounded px-4 py-2 md:w-64"
               />
               <CategoryDropdown
                 selected={selectedCategory}
