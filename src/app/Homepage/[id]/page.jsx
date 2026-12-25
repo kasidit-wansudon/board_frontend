@@ -100,7 +100,7 @@ export default function PostDetailPage() {
         <aside className="hidden md:flex flex-col w-62 max-[1049px]:w-42 bg-gray-100 text-green-500 p-6">
           <MainMenu />
         </aside>
-        <main className="flex-1 p-6">
+        <main className="flex-1 min-w-0 p-6">
           <button
             onClick={() => router.back()}
             className="mb-4 p-2 bg-green-100 rounded-full"
@@ -122,8 +122,8 @@ export default function PostDetailPage() {
                 </span>
               </div>
             </div>
-            <h1 className="text-2xl font-bold mb-2">{post.title}</h1>
-            <div className="mb-4 text-gray-700">{post.content}</div>
+            <h1 className="text-2xl font-bold mb-2 break-words">{post.title}</h1>
+            <div className="mb-4 text-gray-700 break-words">{post.content}</div>
             <div className="text-sm text-gray-500 mb-6">
               💬 {comments.length} Comments
             </div>
