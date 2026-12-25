@@ -1,6 +1,6 @@
 // /src/app/api/posts/route.js
 export async function GET(request, { params }) {
-  const { id } = params;
+  const { id } = await params;
   try {
     const apiUrl = process.env.NEST_API_URL;
     const response = await fetch(`${apiUrl}/posts/${id}/comments`);
@@ -15,7 +15,7 @@ export async function GET(request, { params }) {
   }
 }
 export async function POST(request, { params }) {
-  const { id } = params;
+  const { id } = await params;
   try {
     const body = await request.json();
     const { user, text } = body;

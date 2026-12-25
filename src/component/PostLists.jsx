@@ -81,22 +81,16 @@ export default function PostList({
               )}
             </div>
 
-            <h2
-              className="text-lg font-semibold text-gray-800 mb-1"
-              dangerouslySetInnerHTML={{
-                __html: highlightText(post.title || "Untitled", searchQuery),
-              }}
-            />
+            <h2 className="text-lg font-semibold text-gray-800 mb-1">
+              {highlightText(post.title || "Untitled", searchQuery)}
+            </h2>
 
-            <p
-              className="text-sm text-gray-600"
-              dangerouslySetInnerHTML={{
-                __html: highlightText(
-                  post.content || "No content available.",
-                  searchQuery
-                ),
-              }}
-            />
+            <p className="text-sm text-gray-600">
+              {highlightText(
+                post.content || "No content available.",
+                searchQuery
+              )}
+            </p>
 
             <div className="mt-2 text-sm text-gray-400">
               🗓 {new Date(post.created_at).toLocaleDateString()} • 💬{" "}

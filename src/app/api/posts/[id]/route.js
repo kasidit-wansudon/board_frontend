@@ -2,7 +2,7 @@
 import { NextResponse } from 'next/server';
 
 export async function GET(request, { params }) {
-  const { id } = params;
+  const { id } = await params;
   const apiUrl = process.env.NEST_API_URL;
   try {
 
@@ -27,7 +27,7 @@ export async function GET(request, { params }) {
 }
 // DELETE /api/posts/:id
 export async function DELETE(request, { params }) {
-  const { id } = params;
+  const { id } = await params;
   try {
     // เรียกไปยัง NestJS backend
     const res = await fetch(`${process.env.NEST_API_URL}/posts/${id}`, {

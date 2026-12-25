@@ -17,7 +17,7 @@ export default function PostDetailPage() {
 
   const formatTimeAgo = (isoDate) => {
     const delta = Math.floor((Date.now() - new Date(isoDate)) / 1000);
-    if (delta < 3600) return `${Math.floor(delta/60)}h ago`;
+    if (delta < 3600) return `${Math.floor(delta/60)}m ago`;
     if (delta < 86400) return `${Math.floor(delta/3600)}h ago`;
     if (delta < 2592000) return `${Math.floor(delta/86400)}d ago`;
     return `${Math.floor(delta/2592000)}mo. ago`;

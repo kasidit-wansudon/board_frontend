@@ -1,41 +1,28 @@
-# Comment Board Application
+# Board frontend
 
-## Installation & Test Setup
-1. Clone repository:
-   ```bash
-   git clone https://github.com/kasidit-wansudon/board_frontend
-   cd board_frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
-4. Run unit tests:
-   ```bash
-   ไม่ได้ทำครับ ใช้แค่ swagger ใน Nest
-   ```
-set .ENV
-```
-NEST_API_URL=http://[::1]:30001
+Pages of a small post and comment board: sign in with a user name, read and search posts, write, edit and delete your own, comment on others. Next.js (App Router), React and Tailwind CSS.
+
+Written in May 2025 as a test assignment, together with [board_backend](https://github.com/kasidit-wansudon/board_backend). It is kept as an example of that work and is **not maintained**. In December 2026 it was only repaired so that it installs, builds and runs again; the search no longer runs HTML that somebody wrote into a post.
+
+## Run
+
+Needs Node 20 or newer and a running [board_backend](https://github.com/kasidit-wansudon/board_backend).
+
+```bash
+git clone https://github.com/kasidit-wansudon/board_frontend
+cd board_frontend
+npm install
+cp .env.example .env      # address of the backend, http://localhost:30001
+npm run dev               # http://localhost:3000
 ```
 
-## Application Architecture Overview
-- **Frontend**: Next.js App Router, React components (TypeScript), TailwindCSS for styling.
-- **Backend**: NestJS framework, TypeORM (MySQL), REST API for posts & comments.
-- **API Routes**: Next.js Proxy API Routes under `src/app/api` forwards to NestJS backend.
+`npm run build && npm start` runs the production version, `npm run lint` checks the code. There are no automated tests.
 
-## Libraries & Packages
-- **Next.js**: React framework for server-rendered apps.
-- **NestJS**: Scalable Node.js backend framework.
-- **TypeORM**: ORM for TypeScript & Node.js.
-- **TailwindCSS**: Utility-first CSS framework.
-- **react-icons**: Icon library for React.
-- **class-validator** & **class-transformer**: DTO validation & transformation.
-- **Jest** & **@nestjs/testing**: Testing tools for frontend & backend.
-- **mysql2**: MySQL driver for Node.js.
+The browser only talks to the routes in `src/app/api`, which pass the calls on to the backend.
+
+## What it does not do
+
+- No real login: the user name is enough, there is no password. Do not put it on the internet.
+- The category menu beside the search does not filter the posts.
+- The "Edit" and "Delete" buttons of a comment have no function yet.
+- The profile pictures are random placeholders from pravatar.cc.

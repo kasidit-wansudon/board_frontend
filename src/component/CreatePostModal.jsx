@@ -23,8 +23,6 @@ export default function CreatePostModal({
 
   useEffect(() => {
     if (currentPost) {
-      console.log(currentPost);
-      
       setSelectedCategory(currentPost.category || "");
       setTitle(currentPost.title || "");
       setContent(currentPost.content || "");
@@ -53,7 +51,7 @@ export default function CreatePostModal({
       <div className="bg-white rounded-lg shadow-lg w-full max-w-md p-6 md:max-w-lg">
         <div className="flex justify-between items-center mb-4">
           <h2 className="text-xl font-bold">
-            {currentPost ? "Edit Post" : "Create Post"}
+            {currentPost?.id ? "Edit Post" : "Create Post"}
           </h2>
           <button
             onClick={onClose}
@@ -68,7 +66,6 @@ export default function CreatePostModal({
             selected={selectedCategory}
             onChange={(select) => {
               setSelectedCategory(select);
-              console.log("oak", select);
             }}
           />
           <input

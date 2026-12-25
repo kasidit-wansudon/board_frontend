@@ -34,8 +34,10 @@ export default function Homepage() {
   }
   function highlightText(text, query) {
     if (!isFocused || !query) return text;
-    const regex = new RegExp(`(${query})`, "gi");
-    return text.replace(regex, "<mark>$1</mark>");
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return text
+      .split(new RegExp(`(${escaped})`, "gi"))
+      .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part));
   }
   return (
     <div>

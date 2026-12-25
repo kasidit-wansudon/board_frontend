@@ -32,7 +32,7 @@ export async function POST(req) {
     });
 
     const result = await apiResponse.json();
-    return Response.json(result);
+    return Response.json(result, { status: apiResponse.status });
   } catch (error) {
     console.error('Error creating post:', error);
     return Response.json({ error: 'Internal server error '+error }, { status: 500 });
