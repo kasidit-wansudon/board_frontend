@@ -32,6 +32,7 @@ export default function CategoryDropdown({
       e.preventDefault();
       setFocusedIndex((prev) => (prev - 1 + options.length) % options.length);
     } else if (e.key === "Enter") {
+      e.preventDefault(); // the click of the button would open the menu again
       onSelect(options[focusedIndex]);
       setOpen(false);
     }
@@ -40,7 +41,10 @@ export default function CategoryDropdown({
   return (
     <div className="relative" ref={ref}>
       <button
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          setFocusedIndex(Math.max(0, options.indexOf(selected)));
+          setOpen(!open);
+        }}
         onKeyDown={handleKeyDown}
         className="border border-gray-300 rounded px-4 py-2 w-full text-left bg-white focus:outline-none focus:ring-2 focus:ring-green-500"
         aria-haspopup="listbox"
@@ -49,7 +53,10 @@ export default function CategoryDropdown({
         {selected || placeholder} ▾
       </button>
       {open && (
-        <div className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded shadow transition-all duration-150">
+        <div
+          role="listbox"
+          className="absolute z-10 mt-1 w-full bg-white border border-gray-300 rounded shadow transition-all duration-150"
+        >
           {options.map((category, index) => (
             <div
               key={category}
@@ -60,7 +67,7 @@ export default function CategoryDropdown({
               className={`px-4 py-2 cursor-pointer ${
                 selected === category
                   ? "bg-green-500 text-white"
-                  : "hover:bg-green-50"
+                  : `hover:bg-green-50 ${index === focusedIndex ? "bg-gray-100" : ""}`
               }`}
               role="option"
               aria-selected={selected === category}

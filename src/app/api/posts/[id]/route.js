@@ -19,7 +19,7 @@ export async function GET(request, { params }) {
 
     const data = await response.json();
 
-    return Response.json(data);
+    return Response.json(data, { status: response.status });
   } catch (error) {
     console.error('Failed to fetch posts:', error, apiUrl);
     return Response.json({ error: 'Failed to fetch posts', apiUrl, error }, { status: 500 });

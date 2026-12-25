@@ -22,7 +22,8 @@ export default function SignInScreen() {
         return res.json();
       })
       .then((data) => {
-        localStorage.setItem("username", username); // ✅ Save username
+        // as the backend writes it: "Oak" and "oak" are the same user
+        localStorage.setItem("username", data.username);
         localStorage.setItem("userInfo", JSON.stringify(data)); // ✅ Save username
         console.log("Post created:", data);
         router.push("/Homepage");

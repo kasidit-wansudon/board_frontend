@@ -10,6 +10,7 @@ export default function PostDetailPage() {
   const { id } = useParams();
   const router = useRouter();
   const [post, setPost] = useState(null);
+  const [missing, setMissing] = useState(false);
   const [comments, setComments] = useState([]);
   const [showCommentForm, setShowCommentForm] = useState(false);
   const [newComment, setNewComment] = useState("");
@@ -27,8 +28,8 @@ export default function PostDetailPage() {
     async function fetchData() {
       try {
         const resPost = await fetch(`/api/posts/${id}`);
-        const dataPost = await resPost.json();
-        setPost(dataPost);
+        if (resPost.ok) setPost(await resPost.json());
+        else setMissing(true);
       } catch (err) {
         console.error(err);
       }
@@ -40,7 +41,7 @@ export default function PostDetailPage() {
     async function fetchComments() {
       try {
         const resComm = await fetch(`/api/comments/${id}`);
-        setComments(await resComm.json());
+        if (resComm.ok) setComments(await resComm.json());
       } catch (err) {
         console.error(err);
       }
@@ -64,6 +65,32 @@ export default function PostDetailPage() {
     }
   };
 
+  async function changeComment(comment, failed, options) {
+    const res = await fetch(`/api/comments/${id}/${comment.id}`, options);
+    if (!res.ok) throw new Error(failed);
+    setRefreshComments((prev) => !prev);
+  }
+
+  const handleEditComment = (comment, text) =>
+    changeComment(comment, "The comment could not be saved.", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+    });
+
+  const handleDeleteComment = (comment) =>
+    changeComment(comment, "The comment could not be deleted.", {
+      method: "DELETE",
+    });
+
+  if (missing) {
+    return (
+      <div>
+        <MainNavbar />
+        <p className="p-6">This post does not exist (any more).</p>
+      </div>
+    );
+  }
   if (!post) return null;
 
   return (
@@ -98,7 +125,7 @@ export default function PostDetailPage() {
             <h1 className="text-2xl font-bold mb-2">{post.title}</h1>
             <div className="mb-4 text-gray-700">{post.content}</div>
             <div className="text-sm text-gray-500 mb-6">
-              💬 {post.commentCount} Comments
+              💬 {comments.length} Comments
             </div>
             <button
               className="mb-6 px-4 py-2 border border-green-500 text-success rounded hover:bg-green-50"
@@ -172,6 +199,8 @@ export default function PostDetailPage() {
             <CommentList
               comments={comments}
               currentUser={localStorage.getItem("username")}
+              onEdit={handleEditComment}
+              onDelete={handleDeleteComment}
             />
           </div>
         </main>

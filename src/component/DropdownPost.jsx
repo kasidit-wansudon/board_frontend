@@ -1,15 +1,8 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import ChevronDown from "@svg/chevron-down.svg";
-const options = [
-  "History",
-  "Food",
-  "Pets",
-  "Health",
-  "Fashion",
-  "Exercise",
-  "Others",
-];
+import { categories as options } from "@/lib/posts";
+
 export default function DropdownPost({
   selected,
   onChange,
@@ -39,6 +32,7 @@ export default function DropdownPost({
       e.preventDefault();
       setFocusedIndex((prev) => (prev - 1 + options.length) % options.length);
     } else if (e.key === "Enter") {
+      e.preventDefault(); // the click of the button would open the menu again
       onChange(options[focusedIndex]);
       setOpen(false);
     }
@@ -62,8 +56,6 @@ export default function DropdownPost({
             <div
               key={category}
               onClick={() => {
-                console.log(category);
-
                 onChange(category);
                 setOpen(false);
               }}

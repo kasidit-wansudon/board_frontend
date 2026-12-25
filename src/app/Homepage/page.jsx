@@ -6,32 +6,15 @@ import PostList from "@/component/PostLists";
 import MainNavbar from "@/component/MainNavbar";
 import MainMenu from "@/component/MainMenu";
 import { useRouter } from "next/navigation";
+import { ALL_CATEGORIES, categories, filterPosts } from "@/lib/posts";
 
 export default function Homepage() {
   const router = useRouter();
-  const [categoryOpen, setCategoryOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Community");
-  const categories = [
-    "History",
-    "Food",
-    "Pets",
-    "Health",
-    "Fashion",
-    "Exercise",
-    "Others",
-  ];
+  const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES);
   const [isFocused, setIsFocused] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  function toggleCategory() {
-    setCategoryOpen(!categoryOpen);
-  }
-
-  function selectCategory(category) {
-    setSelectedCategory(category);
-    setCategoryOpen(false);
-  }
   function highlightText(text, query) {
     if (!isFocused || !query) return text;
     const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -104,7 +87,7 @@ export default function Homepage() {
               <CategoryDropdown
                 selected={selectedCategory}
                 onSelect={setSelectedCategory}
-                options={categories}
+                options={[ALL_CATEGORIES, ...categories]}
               />
             </div>
             <button
@@ -130,8 +113,8 @@ export default function Homepage() {
               async function fetchPosts() {
                 try {
                   const res = await fetch(`/api/posts?getAll=1`);
-                  const data = await res.json();
-                  setPosts(data);
+                  if (!res.ok) throw new Error(await res.text());
+                  setPosts(await res.json());
                 } catch (error) {
                   console.error("Failed to fetch posts:", error);
                 }
@@ -139,26 +122,14 @@ export default function Homepage() {
               fetchPosts();
             }, []);
 
-            const filteredPosts = posts.filter(
-              (post) =>
-                (post.title &&
-                  post.title
-                    .toLowerCase()
-                    .includes(searchQuery.toLowerCase())) ||
-                (post.content &&
-                  post.content
-                    .toLowerCase()
-                    .includes(searchQuery.toLowerCase()))
-              //     ||
-              // (post.user_info?.username &&
-              //   post.user_info.username
-              //     .toLowerCase()
-              //     .includes(searchQuery.toLowerCase())) ||
-              // (post.category &&
-              //   String(post.category)
-              //     .toLowerCase()
-              //     .includes(searchQuery.toLowerCase()))
+            const filteredPosts = filterPosts(
+              posts,
+              searchQuery,
+              selectedCategory
             );
+            if (posts.length > 0 && filteredPosts.length === 0) {
+              return <p className="text-gray-500">No post matches.</p>;
+            }
 
             return (
               <PostList

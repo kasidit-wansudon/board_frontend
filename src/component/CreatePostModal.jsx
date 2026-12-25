@@ -1,16 +1,6 @@
 import React, { useState, useEffect } from "react";
 import DropdownPost from "./DropdownPost";
 
-const categories = [
-  "History",
-  "Food",
-  "Pets",
-  "Health",
-  "Fashion",
-  "Exercise",
-  "Others",
-];
-
 export default function CreatePostModal({
   isOpen,
   onClose,
@@ -62,7 +52,6 @@ export default function CreatePostModal({
         </div>
         <div className="space-y-4">
           <DropdownPost
-            options={categories}
             selected={selectedCategory}
             onChange={(select) => {
               setSelectedCategory(select);
